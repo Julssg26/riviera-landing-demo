@@ -1,0 +1,291 @@
+/* Copia de marca/tokens.css (CONECTARED/design-system @7d6b598). Cambio único: se omiten las @font-face de Zekton y Black Bones hasta confirmar su licencia web. */
+/* Conectared — generated from tokens.json */
+:root, [data-theme="light"] {
+  --azul-conectared: #303e9a; /* Azul del logotipo, color principal de marca: barra o serie destacada en gráficas, tarjeta de servicio, botón `brand`, enlaces, selección y foco. Texto blanco encima (9.2:1); como texto sobre `blanco` (9.2:1) y `gris-claro` (8.4:1). */
+  --rojo-conectared: #e30613; /* Rojo de marca: rayas de fibra óptica, el punto de la 'o' y la 'e', botón `promo`, alertas importantes y una serie de datos. Úsalo poco. Texto blanco encima (4.9:1). */
+  --negro: #111014; /* Barra lateral, tarjetas oscuras de datos (el banner negro), botón `primary`, tooltips y contadores. Texto `blanco` encima (19:1). Desde v9 la barra lateral de las apps ya no es negra (degradado, ver `morado-degradado`); el negro queda para la barra de acciones masivas, tooltips y la tarjeta de pago. */
+  --negro-elevado: #2a2830; /* Botones de ícono dentro de la barra lateral y controles sobre `negro`. Íconos `gris-claro` encima (13.2:1). */
+  --texto-sobre-negro: #a3a1ad; /* Texto secundario y ejes de gráficas sobre `negro` (7.5:1). */
+  --morado-noche: #311c3f; /* Tinta principal: títulos y texto de cuerpo sobre `blanco` (15.4:1) y `gris-claro` (14:1); contornos de ilustraciones. */
+  --tinta: #24265d; /* v10 (#266): color de la barra lateral de las apps (sólido, sin degradado) y de los bloques oscuros que antes eran `negro` (tarjeta del pago, barra flotante, cuadro de ícono, total del mes, panel de elegir empresa). Íconos `blanco` al 78% encima (≈10:1); el servicio abierto en `blanco` con ícono `tinta` (13.9:1). */
+  --fondo-app: #f4f4f6; /* v10 (#266): lienzo de las apps, un gris frío detrás de las tarjetas blancas; también el fondo de los botones de vista sobre una tarjeta blanca. `gris-claro` queda para chips y pistas de barras. */
+  --texto-suave: #5e5873; /* Texto secundario: fechas, ejes de gráficas, encabezados de tabla y descripciones sobre `blanco` (6.7:1) y `gris-claro` (6.1:1). */
+  --gris-claro: #f4f4f4; /* Chips sin seleccionar, pistas de barras de progreso y fondos de cuadros de ícono. Desde v10 el lienzo de las apps es `fondo-app`. */
+  --blanco: #ffffff; /* Superficie de las tarjetas, fondo de piezas de marca y texto sobre `azul-conectared`, `negro` y `rojo-conectared`. */
+  --linea: #e6e5ea; /* Divisores entre filas de tabla y bordes decorativos sobre `blanco`. No para bordes de controles. */
+  --azul-medio: #7d8ad6; /* Barras y series no destacadas junto a `azul-conectared` (3.2:1 sobre `blanco`, 5.9:1 sobre `negro`); segmentos de dona sobre `negro`. */
+  --azul-suave: #e6e9f8; /* Fondo de etiquetas azules, ítem seleccionado en listas y zonas resaltadas; texto `azul-conectared` encima (7.6:1). */
+  --cielo: #b8c1ef; /* Serie de datos clara sobre `negro` (10.8:1). Sobre `blanco` solo como relleno con leyenda de texto, nunca como texto. */
+  --rojo-suave: #fde4e6; /* Fondo de etiquetas de error o servicio suspendido; texto `rojo-profundo` encima (5.1:1). */
+  --rojo-profundo: #bf1b2c; /* Texto rojo pequeño sobre `blanco` (6.2:1) y `rojo-suave`; hover del botón `promo`. */
+  --azul-noche: #24265d; /* Hover y pressed del botón `brand`; fondos azules oscuros en piezas de marca. */
+  --morado-degradado: #6a2a6e; /* OBSOLETO desde v10 (#266): era el punto medio del degradado de la barra lateral (v9). La barra ahora es `tinta` sólida. Se conserva para no romper código viejo; no se usa en nada nuevo. */
+  --exito: #0f6e43; /* Texto de estados positivos (en línea, pagado) sobre `exito-suave` (5.4:1) y `blanco` (6.3:1). Siempre con la palabra del estado. */
+  --exito-suave: #dcf3e7; /* Fondo de la etiqueta de estado positivo. */
+  --aviso: #8a4a00; /* Texto de estados de atención (pendiente, por vencer) sobre `aviso-suave` (5.9:1). Siempre con la palabra del estado. */
+  --aviso-suave: #fdecd2; /* Fondo de la etiqueta de estado de atención. */
+  --foco: var(--azul-conectared); /* Anillo de foco sólido de 2px con 2px de separación (9.2:1 sobre `blanco`, 8.4:1 sobre `gris-claro`). Sobre `negro` el anillo es `blanco`. */
+  --cat-1: var(--azul-conectared); /* Primera serie de categorías (9.2:1 sobre `blanco`). Orden fijo; siempre con leyenda de texto. */
+  --cat-2: #0b7a75; /* Segunda serie (5.2:1 sobre `blanco`, 4.7:1 sobre `gris-claro`). Orden fijo; siempre con leyenda de texto. */
+  --cat-3: #c2570c; /* Tercera serie (4.5:1 sobre `blanco`, 4.1:1 sobre `gris-claro`). Orden fijo; siempre con leyenda de texto. */
+  --cat-4: #a3246e; /* Cuarta serie (6.9:1 sobre `blanco`). Orden fijo; siempre con leyenda de texto. */
+  --cat-5: #6a78cc; /* Quinta serie (4.1:1 sobre `blanco`, 3.7:1 sobre `gris-claro`). Orden fijo; siempre con leyenda de texto. */
+  --cat-6: #6b7d18; /* Sexta serie (4.6:1 sobre `blanco`). Orden fijo; siempre con leyenda de texto. */
+  --cat-7: #8a5a3c; /* Séptima serie (5.8:1 sobre `blanco`). Orden fijo; siempre con leyenda de texto. */
+  --cat-8: #6b6880; /* Octava serie u "Otros" (5.4:1 sobre `blanco`). Orden fijo; siempre con leyenda de texto. */
+  --area-1-fondo: #e6e9f8; /* v10: tono de área 1 (azul), fondo de la banda del área en tablas, de `AreaChip` y de `AreaMark`. El tono de cada área sale fijo de su clave (`areaTone`). */
+  --area-1-texto: #24307a; /* v10: texto e ícono sobre `area-1-fondo`, y fondo de `AreaMark solid`. Contraste 6.7–9.8:1. */
+  --area-2-fondo: #dff1ef; /* v10: tono de área 2 (verde azulado), fondo de la banda del área en tablas, de `AreaChip` y de `AreaMark`. El tono de cada área sale fijo de su clave (`areaTone`). */
+  --area-2-texto: #085c58; /* v10: texto e ícono sobre `area-2-fondo`, y fondo de `AreaMark solid`. Contraste 6.7–9.8:1. */
+  --area-3-fondo: #f6e8f0; /* v10: tono de área 3 (magenta), fondo de la banda del área en tablas, de `AreaChip` y de `AreaMark`. El tono de cada área sale fijo de su clave (`areaTone`). */
+  --area-3-texto: #7a1b52; /* v10: texto e ícono sobre `area-3-fondo`, y fondo de `AreaMark solid`. Contraste 6.7–9.8:1. */
+  --area-4-fondo: #f3ece7; /* v10: tono de área 4 (café), fondo de la banda del área en tablas, de `AreaChip` y de `AreaMark`. El tono de cada área sale fijo de su clave (`areaTone`). */
+  --area-4-texto: #68442d; /* v10: texto e ícono sobre `area-4-fondo`, y fondo de `AreaMark solid`. Contraste 6.7–9.8:1. */
+  --area-5-fondo: #efe9f6; /* v10: tono de área 5 (morado), fondo de la banda del área en tablas, de `AreaChip` y de `AreaMark`. El tono de cada área sale fijo de su clave (`areaTone`). */
+  --area-5-texto: #502f78; /* v10: texto e ícono sobre `area-5-fondo`, y fondo de `AreaMark solid`. Contraste 6.7–9.8:1. */
+  --area-6-fondo: #ecebf0; /* v10: tono de área 6 (gris), fondo de la banda del área en tablas, de `AreaChip` y de `AreaMark`. El tono de cada área sale fijo de su clave (`areaTone`). */
+  --area-6-texto: #3e3a4f; /* v10: texto e ícono sobre `area-6-fondo`, y fondo de `AreaMark solid`. Contraste 6.7–9.8:1. */
+  --sombra-flotante: 0 8px 24px rgba(17, 16, 20, 0.12); /* Solo para lo que flota: menús, tooltips y marcadores activos del mapa. Las tarjetas no llevan sombra. */
+}
+:root {
+  --space-1: 4px; /* Entre ícono y texto pequeño. */
+  --space-2: 8px; /* Padding de etiquetas; entre chips. */
+  --space-3: 12px; /* Entre filas de una lista y entre botones de la barra lateral. */
+  --space-4: 16px; /* Separación entre tarjetas del panel y padding de la barra lateral. */
+  --space-5: 20px; /* Separación entre tarjetas en pantallas grandes. */
+  --space-6: 24px; /* Padding interior de las tarjetas. */
+  --space-8: 32px; /* Separación entre grupos de tarjetas o secciones de una pantalla. */
+  --space-12: 48px; /* Separación entre secciones en sitios web. */
+  --radius-sm: 8px; /* Inputs pequeños y elementos cuadrados chicos. */
+  --radius-md: 14px; /* Botones de ícono de la barra lateral, tiles de ícono, campos, punta de las barras de gráfica; `--radius` en shadcn. */
+  --radius-lg: 24px; /* Tarjetas del panel, tarjeta de servicio, mapa. */
+  --radius-xl: 32px; /* La barra lateral y el contenedor general de la app. */
+  --radius-pill: 999px; /* Botones, chips, búsqueda, etiquetas de estado. */
+  --control-sm: 32px; /* Botones, campos y selects dentro de tablas y filtros. */
+  --control-md: 40px; /* Alto por defecto de controles en apps internas. */
+  --control-lg: 48px; /* Formularios para clientes y móvil (área táctil). */
+  --fila-densa: 40px; /* Filas de tablas de trabajo (finanzas, inventario). */
+  --fila-normal: 48px; /* Tablas con poca información o en móvil. */
+  --encabezado-tabla: 40px; /* Fila de encabezado de tabla. */
+  --encabezado-app: 52px; /* Alto del encabezado de las apps (pastilla de la empresa, logo de la app, buscar y cuenta). La barra lateral y las pestañas empiezan juntas debajo (16 + 52 + 16). */
+  --sidebar-compacta: 52px; /* Barra lateral compacta (v9: 52px, botones de 40×36). */
+  --sidebar-expandida: 248px; /* Barra lateral con nombres. */
+  --subnav: 240px; /* Ancho de SubNav. */
+  --columna-ficha: 360px; /* Columna derecha de las fichas. */
+  --drawer: 480px; /* Ancho del Drawer de filtros y paneles angostos (`side="bottom"` en móvil). Los registros y fichas son flotantes (`ficha-flotante`). */
+  --ficha-flotante: 1040px; /* Ancho del Drawer flotante (centrado, 88% del alto): así se abre todo registro y ficha (v9.1). */
+  --ficha-completa: 1120px; /* Ancho del contenido del Drawer en pantalla completa (botón `expandir` junto a la ×). */
+  --dialog-sm: 400px; /* Ventana chica (confirmaciones). */
+  --dialog-md: 560px; /* Ventana mediana (formularios cortos). */
+  --dialog-lg: 720px; /* Ventana grande. */
+  --ancho-max-contenido: 1440px; /* Ancho máximo del contenido. */
+  --ancho-max-texto: 720px; /* Ancho máximo de párrafos. */
+  --bp-tablet: 640px; /* Desde aquí: dos columnas; barra lateral en vez de barra inferior. */
+  --bp-escritorio: 1024px; /* Desde aquí: columna derecha de fichas a un lado. */
+  --bp-ancho: 1440px; /* Desde aquí: barra lateral expandida por defecto. */
+  --z-sticky: 10; /* Encabezados y columnas fijas de tabla. */
+  --z-sidebar: 20; /* Barra lateral. */
+  --z-drawer: 30; /* Drawer. */
+  --z-dialog: 40; /* Dialog. */
+  --z-toast: 50; /* Toast. */
+  --z-tooltip: 60; /* Tooltip. */
+  --font-sans: "Open Sans", system-ui, sans-serif;
+  --font-marca: Zekton, sans-serif;
+  --font-script: "Black Bones", cursive;
+  --text-titulo-pagina: 600 28px/36px var(--font-sans); /* Título de la pantalla, uno por vista. */
+  --text-titulo-tarjeta: 600 20px/28px var(--font-sans); /* Título dentro de una tarjeta o sección del panel. */
+  --text-numero-xxl: 600 64px/72px var(--font-sans); /* La única cifra gigante de Inicio (lo que más importa hoy, p. ej. "Por pagar"). Una por pantalla. */
+  --text-numero-xl: 600 40px/48px var(--font-sans); /* La cifra principal de una tarjeta de métrica: clientes activos, ingresos, megas. */
+  --text-numero-l: 600 28px/36px var(--font-sans); /* Cifras secundarias y el saldo de la tarjeta de servicio. */
+  --text-cuerpo: 400 15px/22px var(--font-sans); /* Texto de la interfaz, celdas de tabla y descripciones. */
+  --text-cuerpo-semibold: 600 15px/22px var(--font-sans); /* Nombres en listas y celdas importantes. */
+  --text-etiqueta: 600 14px/20px var(--font-sans); /* Botones, chips y navegación. */
+  --text-meta: 400 13px/18px var(--font-sans); /* Fechas, ejes de gráficas, encabezados de tabla, en `texto-suave`. */
+  --text-micro: 600 12px/16px var(--font-sans); /* Texto de etiquetas y estados. */
+  --text-tabla: 400 14px/20px var(--font-sans); /* Celdas de tabla densa, con cifras tabulares. */
+  --text-tabla-semibold: 600 14px/20px var(--font-sans); /* Totales y celdas importantes en tabla densa. */
+  --text-nombre-app: 600 28px/36px var(--font-sans); /* Nombre de una app que todavía no tiene logo dibujado, en `AppBrand`. Las apps con logo usan su SVG. */
+  --text-seccion-app: 400 26px/32px var(--font-sans); /* Nombre de la pantalla junto al logo escrito, después de la línea gris. */
+  --text-titular-xl: 700 48px/56px var(--font-sans); /* Titular principal de web, banner o anuncio. Open Sans Bold. */
+  --text-titular-l: 700 36px/44px var(--font-sans); /* Titular de sección. */
+  --text-lead: 300 20px/30px var(--font-sans); /* Bajada de titular. Open Sans Light. */
+  --text-texto-web: 400 17px/28px var(--font-sans); /* Párrafos de sitio web y documentos. */
+  --text-script-xl: 400 56px/60px var(--font-script); /* Black Bones: una o dos palabras para resaltar algo bonito, como 'Entérate' o 'telefonía'. Una vez por pieza. */
+  --text-script-m: 400 32px/36px var(--font-script); /* Acento junto a un titular de Open Sans. */
+  --text-marca: 700 32px/36px var(--font-marca); /* Zekton: uso mínimo y siempre en minúsculas como el logo, una palabra de marca en portadas o piezas especiales. Nunca en mayúsculas, párrafos, tablas ni botones. */
+}
+.titulo-pagina {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.titulo-tarjeta {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.numero-xxl {
+  font-family: var(--font-sans);
+  font-size: 64px;
+  line-height: 72px;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+.numero-xl {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+.numero-l {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.cuerpo {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.cuerpo-semibold {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.etiqueta {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.meta {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.micro {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.tabla {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.tabla-semibold {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.nombre-app {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.seccion-app {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.titular-xl {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.titular-l {
+  font-family: var(--font-sans);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.lead {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 300;
+  letter-spacing: 0;
+}
+.texto-web {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.script-xl {
+  font-family: var(--font-script);
+  font-size: 56px;
+  line-height: 60px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.script-m {
+  font-family: var(--font-script);
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.marca {
+  font-family: var(--font-marca);
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("fonts/OpenSans-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("fonts/OpenSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("fonts/OpenSans-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("fonts/OpenSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

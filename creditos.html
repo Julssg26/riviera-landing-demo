@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Créditos y licencias · Conectared Riviera</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#303e9a">
+  <link rel="icon" type="image/svg+xml" href="marca/logos/isotipo.svg">
+  <link rel="stylesheet" href="marca/tokens.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    body { background: var(--gris-claro, #f4f4f6); }
+    .cr-enc { background: var(--blanco); border-bottom: 1px solid var(--linea); }
+    .cr-enc__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+    .cr-enc img { display: block; width: 150px; height: auto; }
+    .cr-volver { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; font: var(--text-etiqueta); font-size: 14px; color: var(--azul-conectared); text-decoration: none; }
+    .cr-volver .i { width: 18px; height: 18px; }
+    .cr-volver:hover { text-decoration: underline; }
+    .cr-intro { padding-block: 48px 24px; }
+    .cr-intro h1 { margin: 8px 0 12px; font-size: clamp(30px, 6vw, 44px); line-height: 1.15; font-weight: 700; color: var(--morado-noche); letter-spacing: -.015em; }
+    .cr-intro h1 span { color: var(--rojo-conectared); }
+    .cr-intro p { max-width: 68ch; margin: 0; color: var(--texto-suave); font-size: 16px; line-height: 25px; }
+    .cr-indice { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding: 0; list-style: none; }
+    .cr-indice a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: var(--radius-pill); background: var(--blanco); border: 1px solid var(--linea); color: var(--morado-noche); font: var(--text-etiqueta); font-size: 13px; text-decoration: none; }
+    .cr-indice a:hover { border-color: var(--azul-conectared); color: var(--azul-conectared); }
+    .creditos__grupo { margin-top: 24px; padding: 24px 20px; border-radius: var(--radius-lg); background: var(--blanco); scroll-margin-top: 16px; }
+    .creditos__grupo h2 { margin: 0 0 4px; font-size: 22px; line-height: 28px; color: var(--morado-noche); }
+    .creditos__nota { margin: 0 0 16px; font: var(--text-meta); color: var(--texto-suave); }
+    .creditos__lista { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .cred { padding: 14px 16px; border-radius: var(--radius-md); background: var(--azul-suave); border-left: 3px solid var(--azul-conectared); }
+    .cred__lugar { margin: 0 0 8px; font-weight: 700; font-size: 15px; color: var(--morado-noche); }
+    .cred dl { display: grid; gap: 4px; margin: 0; font-size: 13.5px; line-height: 19px; }
+    .cred dl div { display: grid; grid-template-columns: 72px 1fr; gap: 8px; }
+    .cred dt { color: var(--texto-suave); }
+    .cred dd { margin: 0; color: var(--morado-noche); overflow-wrap: anywhere; }
+    .cred a { color: var(--azul-conectared); text-underline-offset: 2px; }
+    .cr-otros { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 14.5px; line-height: 22px; color: var(--morado-noche); }
+    .cr-otros a { color: var(--azul-conectared); }
+    .cr-pie { margin-top: 48px; padding-block: 28px; background: var(--tinta); color: var(--texto-sobre-negro, #d9dcf0); font: var(--text-meta); }
+    .cr-pie a { color: var(--blanco); }
+    @media (min-width: 720px) {
+      .creditos__grupo { padding: 32px; }
+      .creditos__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) { .creditos__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+<script src="js/iconos.js"></script>
+<header class="cr-enc">
+  <div class="contenedor cr-enc__in">
+    <a href="index.html" aria-label="Conectared, volver a la página principal"><img src="marca/logos/logo-horizontal.svg" alt="Conectared" width="150" height="23"></a>
+    <a class="cr-volver" href="index.html"><svg class="i" aria-hidden="true"><use href="#i-izquierda"/></svg>Volver</a>
+  </div>
+</header>
+<main class="contenedor">
+  <div class="cr-intro">
+    <p class="kicker">Legal</p>
+    <h1>Créditos y <span>licencias</span></h1>
+    <p>Agradecemos a las personas autoras de las fotografías y de los datos cartográficos que usamos en esta página. Aquí encontrarás la obra original, su autor, la licencia y los cambios que hicimos.</p>
+    <ul class="cr-indice" aria-label="Secciones">
+      <li><a href="#portada">Portada</a></li><li><a href="#hogar">Hogar</a></li><li><a href="#negocios">Negocios</a></li><li><a href="#veracruz">Veracruz</a></li><li><a href="#mapa">Mapa</a></li><li><a href="#marca">Marca y tipografía</a></li>
+    </ul>
+  </div>
+    <section class="creditos__grupo" id="portada" aria-labelledby="t-portada">
+      <h2 id="t-portada">Portada</h2>
+      <p class="creditos__nota">Imagen ilustrativa: no corresponde a la Riviera Veracruzana.</p>
+      <ul class="creditos__lista">
+        <li class="cred">
+          <p class="cred__lugar">Residencia moderna con palmeras</p>
+          <dl>
+            <div><dt>Obra</dt><dd><a href="https://wordpress.org/photos/photo/576ac0a4cc/" target="_blank" rel="noopener">Modern white building with a sloped ramp, tropical palm trees, and landscaped garden under a clear blue sky</a></dd></div>
+            <div><dt>Autor</dt><dd>Dilip Modhavadiya</dd></div>
+            <div><dt>Fuente</dt><dd>WordPress Photos</dd></div>
+            <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es" target="_blank" rel="noopener">CC0 1.0</a></dd></div>
+            <div><dt>Cambios</dt><dd>Recorte, reescalado y conversión a WebP</dd></div>
+          </dl>
+        </li>
+      </ul>
+    </section>
+    <section class="creditos__grupo" id="hogar" aria-labelledby="t-hogar">
+      <h2 id="t-hogar">Internet para tu hogar</h2>
+      <p class="creditos__nota">Imágenes ilustrativas: no son clientes de Conectared.</p>
+      <ul class="creditos__lista">
+        <li class="cred">
+          <p class="cred__lugar">Familia jugando</p>
+          <dl>
+            <div><dt>Obra</dt><dd><a href="https://stocksnap.io/photo/family-playing-NTY4GIGUHR" target="_blank" rel="noopener">Family Playing</a></dd></div>
+            <div><dt>Autor</dt><dd>Direct Media</dd></div>
+            <div><dt>Fuente</dt><dd>StockSnap</dd></div>
+            <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es" target="_blank" rel="noopener">CC0 1.0</a></dd></div>
+            <div><dt>Cambios</dt><dd>Reescalado y conversión a WebP</dd></div>
+          </dl>
+        </li>
+        <li class="cred">
+          <p class="cred__lugar">Home office en familia</p>
+          <dl>
+            <div><dt>Obra</dt><dd><a href="https://stocksnap.io/photo/working-family-ZGZCECPM7E" target="_blank" rel="noopener">Working Family</a></dd></div>
+            <div><dt>Autor</dt><dd>Direct Media</dd></div>
+            <div><dt>Fuente</dt><dd>StockSnap</dd></div>
+            <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es" target="_blank" rel="noopener">CC0 1.0</a></dd></div>
+            <div><dt>Cambios</dt><dd>Reescalado y conversión a WebP</dd></div>
+          </dl>
+        </li>
+        <li class="cred">
+          <p class="cred__lugar">Videojuegos</p>
+          <dl>
+            <div><dt>Obra</dt><dd><a href="https://stocksnap.io/photo/video-games-YU7ENGR6EK" target="_blank" rel="noopener">Video Games</a></dd></div>
+            <div><dt>Autor</dt><dd>JESHOOTS.com</dd></div>
+            <div><dt>Fuente</dt><dd>StockSnap</dd></div>
+            <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es" target="_blank" rel="noopener">CC0 1.0</a></dd></div>
+            <div><dt>Cambios</dt><dd>Reescalado y conversión a WebP</dd></div>
+          </dl>
+        </li>
+      </ul>
+    </section>
+    <section class="creditos__grupo" id="negocios" aria-labelledby="t-negocios">
+      <h2 id="t-negocios">Riviera Comercial</h2>
+      <p class="creditos__nota">Imágenes ilustrativas: no son clientes de Conectared.</p>
+      <ul class="creditos__lista">
+        <li class="cred">
+          <p class="cred__lugar">Restaurantes</p>
+          <dl>
+            <div><dt>Obra</dt><dd><a href="https://www.flickr.com/photos/52775988@N00/52188574800" target="_blank" rel="noopener">people at the restaurant (and a knife tattoo)</a></dd></div>
+            <div><dt>Autor</dt><dd>Mussi Katz</dd></div>
+            <div><dt>Fuente</dt><dd>Flickr</dd></div>
+            <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es" target="_blank" rel="noopener">CC0 1.0</a></dd></div>
+            <div><dt>Cambios</dt><dd>Reescalado y conversión a WebP</dd></div>
+          </dl>
+        </li>
+        <li class="cred">
+          <p class="cred__lugar">Cafeterías</p>
+          <dl>
+            <div><dt>Obra</dt><dd><a href="https://stocksnap.io/photo/people-man-4EV2SRG4II" target="_blank" rel="noopener">People Man</a></dd></div>
+            <div><dt>Autor</dt><dd>Tim Wright</dd></div>
+            <div><dt>Fuente</dt><dd>StockSnap</dd></div>
+            <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es" target="_blank" rel="noopener">CC0 1.0</a></dd></div>
+            <div><dt>Cambios</dt><dd>Reescalado y conversión a WebP</dd></div>
+          </dl>
+        </li>
+        <li class="cred">
+          <p class="cred__lugar">Abarrotes y minisúper</p>
+          <dl>
+            <div><dt>Obra</dt><dd><a href="https://www.flickr.com/photos/41284017@N08/28924032265" target="_blank" rel="noopener">20160802-RD-TPE-0212</a></dd></div>
+            <div><dt>Autor</dt><dd>U.S. Department of Agriculture</dd></div>
+            <div><dt>Fuente</dt><dd>Flickr</dd></div>
+            <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/publicdomain/mark/1.0/deed.es" target="_blank" rel="noopener">Dominio público</a></dd></div>
+            <div><dt>Cambios</dt><dd>Reescalado y conversión a WebP</dd></div>
+          </dl>
+        </li>
+        <li class="cred">
+          <p class="cred__lugar">Cobros con terminal</p>
+          <dl>
+            <div><dt>Obra</dt><dd><a href="https://www.flickr.com/photos/41284017@N08/43352955901" target="_blank" rel="noopener">20180710-RD-LSC-1193</a></dd></div>
+            <div><dt>Autor</dt><dd>U.S. Department of Agriculture</dd></div>
+            <div><dt>Fuente</dt><dd>Flickr</dd></div>
+            <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/publicdomain/mark/1.0/deed.es" target="_blank" rel="noopener">Dominio público</a></dd></div>
+            <div><dt>Cambios</dt><dd>Reescalado y conversión a WebP</dd></div>
+          </dl>
+        </li>
+        <li class="cred">
+          <p class="cred__lugar">Consultorios</p>
+          <dl>
+            <div><dt>Obra</dt><dd><a href="https://stocksnap.io/photo/doctor-patient-7NQJS4WWQW" target="_blank" rel="noopener">Doctor Patient</a></dd></div>
+            <div><dt>Autor</dt><dd>Direct Media</dd></div>
+            <div><dt>Fuente</dt><dd>StockSnap</dd></div>
+            <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es" target="_blank" rel="noopener">CC0 1.0</a></dd></div>
+            <div><dt>Cambios</dt><dd>Reescalado y conversión a WebP</dd></div>
+          </dl>
+        </li>
+        <li class="cred">
+          <p class="cred__lugar">Oficinas y despachos</p>
+          <dl>
+            <div><dt>Obra</dt><dd><a href="https://stocksnap.io/photo/business-people-IS1XRUWYW4" target="_blank" rel="noopener">Business People</a></dd></div>
+            <div><dt>Autor</dt><dd>Direct Media</dd></div>
+            <div><dt>Fuente</dt><dd>StockSnap</dd></div>
+            <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es" target="_blank" rel="noopener">CC0 1.0</a></dd></div>
+            <div><dt>Cambios</dt><dd>Reescalado y conversión a WebP</dd></div>
+          </dl>
+        </li>
+      </ul>
+    </section>
+    <section class="creditos__grupo" id="veracruz" aria-labelledby="t-veracruz">
+      <h2 id="t-veracruz">El internet de los veracruzanos</h2>
+      <p class="creditos__nota">Fotografías del puerto de Veracruz. Las versiones adaptadas se comparten con la misma licencia (CC BY-SA).</p>
+      <ul class="creditos__lista">
+        <li class="cred">
+          <p class="cred__lugar">Faro Venustiano Carranza</p>
+          <dl>
+            <div><dt>Obra</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Faro_de_Venustiano_Carranza-Veracruz-Mexico.jpeg" target="_blank" rel="noopener">Faro de Venustiano Carranza-Veracruz-Mexico.jpeg</a></dd></div>
+            <div><dt>Autor</dt><dd>Gengiskanhg</dd></div>
+            <div><dt>Fuente</dt><dd>Wikimedia Commons</dd></div>
+            <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a></dd></div>
+            <div><dt>Cambios</dt><dd>Recorte, reescalado y conversión a WebP</dd></div>
+          </dl>
+        </li>
+        <li class="cred">
+          <p class="cred__lugar">San Juan de Ulúa</p>
+          <dl>
+            <div><dt>Obra</dt><dd><a href="https://commons.wikimedia.org/wiki/File:SAN_JUAN_DE_ULUA.jpg" target="_blank" rel="noopener">SAN JUAN DE ULUA.jpg</a></dd></div>
+            <div><dt>Autor</dt><dd>August Dominus</dd></div>
+            <div><dt>Fuente</dt><dd>Wikimedia Commons</dd></div>
+            <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a></dd></div>
+            <div><dt>Cambios</dt><dd>Recorte, reescalado y conversión a WebP</dd></div>
+          </dl>
+        </li>
+        <li class="cred">
+          <p class="cred__lugar">Catedral y Zócalo</p>
+          <dl>
+            <div><dt>Obra</dt><dd><a href="https://commons.wikimedia.org/wiki/File:5601-Catedral_de_Nuestra_Se%C3%B1ora_de_la_Asunci%C3%B3n-Veracruz,_Veracruz,_M%C3%A9xico-Enrique_Carpio_Fot%C3%B3grafo-EDSC07115.jpg" target="_blank" rel="noopener">5601-Catedral de Nuestra Señora de la Asunción-Veracruz…-EDSC07115.jpg</a></dd></div>
+            <div><dt>Autor</dt><dd>Enrique Carpio Fotógrafo</dd></div>
+            <div><dt>Fuente</dt><dd>Wikimedia Commons</dd></div>
+            <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a></dd></div>
+            <div><dt>Cambios</dt><dd>Recorte, reescalado y conversión a WebP</dd></div>
+          </dl>
+        </li>
+        <li class="cred">
+          <p class="cred__lugar">Palacio Municipal</p>
+          <dl>
+            <div><dt>Obra</dt><dd><a href="https://commons.wikimedia.org/wiki/File:2020-02-17_Municipal_palace_of_Veracruz_04.jpg" target="_blank" rel="noopener">2020-02-17 Municipal palace of Veracruz 04.jpg</a></dd></div>
+            <div><dt>Autor</dt><dd>Burkhard Mücke</dd></div>
+            <div><dt>Fuente</dt><dd>Wikimedia Commons</dd></div>
+            <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a></dd></div>
+            <div><dt>Cambios</dt><dd>Recorte, reescalado y conversión a WebP</dd></div>
+          </dl>
+        </li>
+        <li class="cred">
+          <p class="cred__lugar">Malecón de Veracruz</p>
+          <dl>
+            <div><dt>Obra</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Vista_del_Malec%C3%B3n_de_Veracruz_01.jpg" target="_blank" rel="noopener">Vista del Malecón de Veracruz 01.jpg</a></dd></div>
+            <div><dt>Autor</dt><dd>Luis Alvaz</dd></div>
+            <div><dt>Fuente</dt><dd>Wikimedia Commons</dd></div>
+            <div><dt>Licencia</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a></dd></div>
+            <div><dt>Cambios</dt><dd>Recorte, reescalado y conversión a WebP</dd></div>
+          </dl>
+        </li>
+      </ul>
+    </section>
+    <section class="creditos__grupo" id="mapa" aria-labelledby="t-mapa">
+      <h2 id="t-mapa">Mapa de cobertura</h2>
+      <p class="creditos__nota">El mapa base se elaboró con datos abiertos.</p>
+      <ul class="cr-otros">
+        <li>Datos del mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a>, disponibles bajo la <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License (ODbL) 1.0</a>. Los datos se simplificaron y convirtieron a gráficos vectoriales.</li>
+        <li>La ubicación de los fraccionamientos es una referencia aproximada.</li>
+      </ul>
+    </section>
+    <section class="creditos__grupo" id="marca" aria-labelledby="t-marca">
+      <h2 id="t-marca">Marca y tipografía</h2>
+      <p class="creditos__nota">Recursos propios y fuentes tipográficas.</p>
+      <ul class="cr-otros">
+        <li>Logotipo, astronautas, íconos e ilustraciones: © Conectared. Uso exclusivo de la marca.</li>
+        <li>Tipografía Open Sans, de Steve Matteson, bajo la <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>.</li>
+      </ul>
+    </section>
+</main>
+<footer class="cr-pie">
+  <div class="contenedor">Conectared · El internet de los veracruzanos. · <a href="index.html">Volver a la página principal</a></div>
+</footer>
+<p class="demo-etiqueta" role="note">Vista previa para revisión</p>
+</body>
+</html>
