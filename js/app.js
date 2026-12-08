@@ -284,8 +284,8 @@
     var h = '', tipo = 'neutro', ic = 'mapa', etq = '', tit = '', txt = '', acc = '', extra = '';
     switch (est) {
       case 'inicial':
-        ic = 'buscar'; tit = 'Consulta tu cobertura';
-        txt = 'Escribe tu fraccionamiento, elige uno de la lista o toca el mapa para marcar tu domicilio.'; break;
+        ic = 'buscar'; tit = 'Consulte su cobertura';
+        txt = 'Escriba su fraccionamiento, elija uno de la lista o toque el mapa para marcar su domicilio.'; break;
       case 'cargando':
         res.setAttribute('data-estado', est); res.setAttribute('aria-busy', 'true');
         res.innerHTML = '<div class="res res--neutro"><span class="res__icono">' + icono('reloj') + '</span><div><p class="res__estado">Consultando</p><p class="res__titulo">Revisando la zona…</p><div class="esqueleto" style="margin-top:10px;width:90%"></div><div class="esqueleto" style="margin-top:8px;width:60%"></div></div></div>';
@@ -294,34 +294,34 @@
         var f = d.f || porId('punta-tiburon');
         tipo = 'ok'; ic = 'exito'; etq = 'Con cobertura · ' + f.nombre;
         tit = 'Contamos con cobertura en esta zona.';
-        txt = 'Consulta la disponibilidad específica en tu domicilio.';
+        txt = 'Consulte la disponibilidad específica en su domicilio.';
         acc = btnWa('Contratar por WhatsApp') + '<a class="btn btn--linea btn--sm" href="#solicitud" data-accion="solicitud">Solicitar instalación</a>'; break;
       case 'consultar':
-        tipo = 'neutro'; ic = 'ubicacion'; etq = d.origen === 'gps' ? 'Tu ubicación' : 'Ubicación marcada';
-        tit = 'Consulta la disponibilidad del servicio en esta ubicación con uno de nuestros asesores.';
-        txt = 'Te confirmamos la cobertura y la factibilidad técnica en tu domicilio antes de instalar.';
+        tipo = 'neutro'; ic = 'ubicacion'; etq = d.origen === 'gps' ? 'Su ubicación' : 'Ubicación marcada';
+        tit = 'Consulte la disponibilidad del servicio en esta ubicación con uno de nuestros asesores.';
+        txt = 'Le confirmamos la cobertura y la factibilidad técnica en su domicilio antes de instalar.';
         acc = btnWa('Consultar por WhatsApp', 'cobertura') + BTN_SOL; break;
       case 'lejos':
         tipo = 'aviso'; ic = 'ubicacion'; etq = 'Fuera del área';
-        tit = 'Tu ubicación actual está lejos de la Riviera Veracruzana';
-        txt = 'Busca tu fraccionamiento o marca en el mapa el domicilio donde quieres el servicio.'; break;
+        tit = 'Su ubicación actual está lejos de la Riviera Veracruzana';
+        txt = 'Busque su fraccionamiento o marque en el mapa el domicilio donde desea el servicio.'; break;
       case 'no-encontrada':
         ic = 'buscar'; etq = 'Sin resultados';
         tit = '“' + esc(d.q || 'Villa del Mar') + '” no está en la lista de fraccionamientos';
-        txt = 'Podríamos tener cobertura en tu zona. Consulta la disponibilidad del servicio con uno de nuestros asesores, o marca tu domicilio en el mapa.';
+        txt = 'Podríamos tener cobertura en su zona. Consulte la disponibilidad del servicio con uno de nuestros asesores, o marque su domicilio en el mapa.';
         acc = btnWa('Consultar por WhatsApp', 'cobertura') + '<button type="button" class="btn btn--linea btn--sm" data-accion="enfocar-mapa">Marcar en el mapa</button>'; break;
       case 'varias':
-        ic = 'buscar'; etq = 'Varias coincidencias'; tit = '¿Cuál de estos es tu fraccionamiento?';
+        ic = 'buscar'; etq = 'Varias coincidencias'; tit = '¿Cuál de estos es su fraccionamiento?';
         acc = (d.opciones || []).map(function (f) { return '<button type="button" class="chip" data-accion="elegir" data-id="' + f.id + '">' + f.nombre + '</button>'; }).join(''); break;
       case 'error':
         tipo = 'error'; ic = 'error'; etq = 'Error';
-        tit = d.geo ? 'No pudimos obtener tu ubicación' : 'No pudimos hacer la consulta';
-        txt = d.geo ? 'Revisa que tu navegador tenga permiso de ubicación o marca tu domicilio en el mapa.' : 'Revisa tu conexión e inténtalo de nuevo. También puedes escribirnos.';
+        tit = d.geo ? 'No pudimos obtener su ubicación' : 'No pudimos hacer la consulta';
+        txt = d.geo ? 'Revise que su navegador tenga permiso de ubicación o marque su domicilio en el mapa.' : 'Revise su conexión e inténtelo de nuevo. También puede escribirnos.';
         acc = '<button type="button" class="btn btn--linea btn--sm" data-accion="' + (d.geo ? 'enfocar-mapa' : 'reintentar') + '">' + icono('refrescar') + (d.geo ? 'Marcar en el mapa' : 'Reintentar') + '</button>' + btnWa(); break;
       case 'solicitud':
         tipo = 'ok'; ic = 'mensaje'; etq = 'Siguiente paso';
-        tit = 'Tu ubicación ya está en la solicitud';
-        txt = 'Completa tus datos en el formulario y te contactamos para confirmar la instalación.';
+        tit = 'Su ubicación ya está en la solicitud';
+        txt = 'Complete sus datos en el formulario y le contactamos para confirmar la instalación.';
         acc = '<a class="btn btn--marca btn--sm" href="#solicitud">Ir al formulario</a>' + btnWa('Mejor por WhatsApp'); break;
     }
     res.setAttribute('data-estado', est); res.removeAttribute('aria-busy');
@@ -335,7 +335,7 @@
   res.addEventListener('click', function (e) {
     var b = e.target.closest('[data-accion]'); if (!b) return;
     var a = b.getAttribute('data-accion');
-    if (a === 'enfocar-mapa') { mapaEl.focus(); mostrarPista('Toca el mapa o usa Enter para marcar el centro'); }
+    if (a === 'enfocar-mapa') { mapaEl.focus(); mostrarPista('Toque el mapa o use Enter para marcar el centro'); }
     else if (a === 'reintentar') { estado.punto ? consultarPunto(estado.punto) : mostrarResultado('inicial'); }
     else if (a === 'elegir') elegirFracc(b.getAttribute('data-id'));
     else if (a === 'solicitud') { llevarAFormulario(); mostrarResultado('solicitud'); }
@@ -370,14 +370,14 @@
   });
 
   var reglas = [
-    ['#f-nombre', function (v) { return v.trim().length < 3 ? 'Escribe tu nombre completo.' : (/\d/.test(v) ? 'El nombre no debe llevar números.' : ''); }],
-    ['#f-tel', function (v) { var d = v.replace(/\D/g, ''); return !d ? 'Escribe tu teléfono para poder contactarte.' : (d.length !== 10 ? 'El teléfono debe tener 10 dígitos.' : ''); }],
-    ['#f-zona', function (v) { return v ? '' : 'Elige tu fraccionamiento o zona.'; }],
-    ['#f-zona-otra', function (v, n) { return n.required && v.trim().length < 3 ? 'Escribe tu zona o calle.' : ''; }],
-    ['#f-negocio', function (v, n) { return n.required && v.trim().length < 2 ? 'Escribe el nombre de tu negocio.' : ''; }],
-    ['#f-giro', function (v, n) { return n.required && !v ? 'Elige el giro de tu negocio.' : ''; }],
-    ['#f-correo', function (v) { return v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? 'Revisa tu correo; parece incompleto.' : ''; }],
-    ['#f-privacidad', function (v, n) { return n.checked ? '' : 'Necesitamos tu autorización para contactarte.'; }]
+    ['#f-nombre', function (v) { return v.trim().length < 3 ? 'Escriba su nombre completo.' : (/\d/.test(v) ? 'El nombre no debe llevar números.' : ''); }],
+    ['#f-tel', function (v) { var d = v.replace(/\D/g, ''); return !d ? 'Escriba su teléfono para poder contactarle.' : (d.length !== 10 ? 'El teléfono debe tener 10 dígitos.' : ''); }],
+    ['#f-zona', function (v) { return v ? '' : 'Elija su fraccionamiento o zona.'; }],
+    ['#f-zona-otra', function (v, n) { return n.required && v.trim().length < 3 ? 'Escriba su zona o calle.' : ''; }],
+    ['#f-negocio', function (v, n) { return n.required && v.trim().length < 2 ? 'Escriba el nombre de su negocio.' : ''; }],
+    ['#f-giro', function (v, n) { return n.required && !v ? 'Elija el giro de su negocio.' : ''; }],
+    ['#f-correo', function (v) { return v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? 'Revise su correo; parece incompleto.' : ''; }],
+    ['#f-privacidad', function (v, n) { return n.checked ? '' : 'Necesitamos su autorización para contactarle.'; }]
   ];
   function validarCampo(sel) {
     var n = $(sel), r = reglas.filter(function (x) { return x[0] === sel; })[0], err = $('#' + n.getAttribute('aria-describedby'));
@@ -399,7 +399,7 @@
     if (errores.length) {
       formEstado.className = 'formulario__estado formulario__estado--resumen'; formEstado.hidden = false;
       formEstado.setAttribute('role', 'alert');
-      formEstado.innerHTML = '<h3>' + icono('advertencia') + 'Revisa ' + (errores.length === 1 ? '1 dato' : errores.length + ' datos') + ' antes de enviar</h3>';
+      formEstado.innerHTML = '<h3>' + icono('advertencia') + 'Revise ' + (errores.length === 1 ? '1 dato' : errores.length + ' datos') + ' antes de enviar</h3>';
       var primero = $(errores[0][0]); if (primero) primero.focus({ preventScroll: true });
       form.scrollIntoView({ behavior: reducido ? 'auto' : 'smooth', block: 'start' });
     } else { formEstado.hidden = true; formEstado.removeAttribute('role'); }
@@ -419,16 +419,16 @@
       form.classList.add('enviado');
       formEstado.className = 'formulario__estado formulario__estado--exito';
       formEstado.innerHTML = '<h3>' + icono('exito') + (nombre ? '¡Gracias, ' + esc(nombre) + '!' : '¡Gracias!') + '</h3>' +
-        '<p>Recibimos tu solicitud para <b>' + (estado.segmento === 'negocio' ? 'Riviera Comercial' : 'Riviera 200') + '</b>. Un asesor de Conectared te contactará en horario de atención para confirmar la cobertura en tu domicilio.</p>' +
-        '<p>Si quieres avanzar más rápido, escríbenos por WhatsApp.</p>' +
+        '<p>Recibimos su solicitud para <b>' + (estado.segmento === 'negocio' ? 'Riviera Comercial' : 'Riviera 200') + '</b>. Un asesor de Conectared le contactará en horario de atención para confirmar la cobertura en su domicilio.</p>' +
+        '<p>Si desea avanzar más rápido, escríbanos por WhatsApp.</p>' +
         '<div class="fila-ctas" style="margin-top:4px">' + btnWa('Escribir por WhatsApp').replace('btn--sm', 'btn--lg') + '<button type="button" class="btn btn--secundario btn--lg" data-accion="nueva">Enviar otra solicitud</button></div>' +
         '<p class="estado-proto">Vista previa: confirmación simulada. No se envió ni se guardó ningún dato.</p>';
       actualizarEnlaces();
     } else {
       form.classList.remove('enviado');
       formEstado.className = 'formulario__estado formulario__estado--error';
-      formEstado.innerHTML = '<h3>' + icono('error') + 'No pudimos enviar tu solicitud</h3>' +
-        '<p>Tus datos siguen aquí. Inténtalo de nuevo en un momento o escríbenos directamente.</p>' +
+      formEstado.innerHTML = '<h3>' + icono('error') + 'No pudimos enviar su solicitud</h3>' +
+        '<p>Sus datos siguen aquí. Inténtelo de nuevo en un momento o escríbanos directamente.</p>' +
         '<div class="fila-ctas" style="margin-top:4px"><button type="submit" class="btn btn--marca btn--sm">' + icono('refrescar') + 'Reintentar</button>' + btnWa() + '</div>' +
         '<p class="estado-proto">Vista previa: error simulado para revisión.</p>';
       actualizarEnlaces();
