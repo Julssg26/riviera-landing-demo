@@ -494,12 +494,12 @@
 
       <div class="campo">
         <label class="campo__etiqueta" for="f-nombre">Nombre completo</label>
-        <input class="input" id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="e-nombre">
+        <input class="input" id="f-nombre" name="nombre" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" spellcheck="false" required aria-describedby="e-nombre">
         <p class="campo__error" id="e-nombre"></p>
       </div>
       <div class="campo">
         <label class="campo__etiqueta" for="f-tel">Teléfono celular <span class="campo__ayuda">10 dígitos</span></label>
-        <input class="input tnum" id="f-tel" name="telefono" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="12" placeholder="229 000 0000" required aria-describedby="e-tel">
+        <input class="input tnum" id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="next" maxlength="12" placeholder="229 000 0000" required aria-describedby="e-tel">
         <p class="campo__error" id="e-tel"></p>
       </div>
       <div class="campo">
@@ -509,8 +509,8 @@
         </select>
         <p class="campo__error" id="e-zona"></p>
         <div class="campo campo--anidado" id="zona-otra" hidden>
-          <label class="campo__etiqueta" for="f-zona-otra">Escriba su zona o calle</label>
-          <input class="input" id="f-zona-otra" name="zona_otra" type="text" aria-describedby="e-zona-otra">
+          <label class="campo__etiqueta" for="f-zona-otra">Escriba su fraccionamiento o zona</label>
+          <input class="input" id="f-zona-otra" name="zona_otra" type="text" autocapitalize="words" enterkeyhint="next" autocomplete="off" maxlength="80" placeholder="Ej. nombre del fraccionamiento, colonia o calle" aria-describedby="e-zona-otra">
           <p class="campo__error" id="e-zona-otra"></p>
         </div>
         <p class="ubicacion-adjunta" id="ubicacion-adjunta" hidden><svg class="i" aria-hidden="true"><use href="#i-ubicacion"/></svg><span></span><button type="button" id="quitar-ubicacion" aria-label="Quitar ubicación del mapa"><svg class="i" aria-hidden="true"><use href="#i-cerrar"/></svg></button></p>
@@ -519,7 +519,7 @@
       <div class="solo-negocio" hidden>
         <div class="campo">
           <label class="campo__etiqueta" for="f-negocio">Nombre del negocio</label>
-          <input class="input" id="f-negocio" name="negocio" type="text" autocomplete="organization" aria-describedby="e-negocio">
+          <input class="input" id="f-negocio" name="negocio" type="text" autocomplete="organization" autocapitalize="words" enterkeyhint="next" aria-describedby="e-negocio">
           <p class="campo__error" id="e-negocio"></p>
         </div>
         <div class="campo">
@@ -539,6 +539,12 @@
           <label><input type="radio" name="medio" value="telegram"><span>Telegram</span></label>
           <label><input type="radio" name="medio" value="llamada"><span>Llamada</span></label>
         </div>
+        <div class="campo campo--anidado" id="campo-telegram" hidden>
+          <label class="campo__etiqueta" for="f-telegram">Su usuario de Telegram <span class="campo__ayuda">Opcional</span></label>
+          <input class="input" id="f-telegram" name="telegram_usuario" type="text" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="33" placeholder="@usuario" aria-describedby="a-telegram e-telegram">
+          <p class="campo__ayuda campo__ayuda--bloque" id="a-telegram">Si no lo indica, le escribiremos desde nuestro bot al abrir la conversación.</p>
+          <p class="campo__error" id="e-telegram"></p>
+        </div>
         <p class="campo__nota"><svg class="i" aria-hidden="true"><use href="#i-reloj"/></svg>Le contactamos en horario de atención: lunes a viernes de 9:00 a. m. a 9:00 p. m.; sábados y domingos de 9:00 a. m. a 6:00 p. m.</p>
       </fieldset>
 
@@ -546,7 +552,7 @@
         <button type="button" class="enlace-boton" id="agregar-correo" aria-expanded="false" aria-controls="campo-correo"><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg>Agregar correo (opcional)</button>
         <div id="campo-correo" hidden>
           <label class="campo__etiqueta" for="f-correo">Correo electrónico <span class="campo__ayuda">Opcional</span></label>
-          <input class="input" id="f-correo" name="correo" type="email" autocomplete="email" aria-describedby="e-correo">
+          <input class="input" id="f-correo" name="correo" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="nombre@correo.com" aria-describedby="e-correo">
           <p class="campo__error" id="e-correo"></p>
         </div>
       </div>
@@ -555,7 +561,7 @@
       <div class="trampa" aria-hidden="true"><label for="f-web">No llene este campo</label><input id="f-web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
 
       <div class="campo">
-        <label class="check"><input type="checkbox" id="f-privacidad" name="privacidad" required aria-describedby="e-privacidad"><span>Acepto el <a href="#" class="js-pendiente" data-pendiente="El aviso de privacidad está pendiente de redactar.">aviso de privacidad</a> y que Conectared me contacte sobre este servicio.</span></label>
+        <label class="check"><input type="checkbox" id="f-privacidad" name="privacidad" required aria-describedby="e-privacidad"><span>Acepto el <a href="#aviso-privacidad" class="js-privacidad" aria-haspopup="dialog">aviso de privacidad</a> y que Conectared me contacte sobre este servicio.</span></label>
         <p class="campo__error" id="e-privacidad"></p>
       </div>
 
@@ -587,7 +593,7 @@
       </div>
     </aside>
     <div class="acordeon">
-      <details><summary><span class="acordeon__icono"><svg class="i" aria-hidden="true"><use href="#i-descargar"/></svg></span><span class="acordeon__q">¿Qué velocidad tienen los planes?</span></summary><div><p>Riviera 200 y Riviera Comercial cuentan con una velocidad de descarga de 200 Mbps.</p></div></details>
+      <details open><summary><span class="acordeon__icono"><svg class="i" aria-hidden="true"><use href="#i-descargar"/></svg></span><span class="acordeon__q">¿Qué velocidad tienen los planes?</span></summary><div><p>Riviera 200 y Riviera Comercial cuentan con una velocidad de descarga de 200 Mbps.</p></div></details>
       <details><summary><span class="acordeon__icono"><svg class="i" aria-hidden="true"><use href="#i-comercial"/></svg></span><span class="acordeon__q">¿Cuál es la diferencia entre Riviera 200 y Riviera Comercial?</span></summary><div><p>Ambos planes tienen la misma velocidad, cobertura e instalación. Riviera 200 está diseñado para hogares, mientras que Riviera Comercial está orientado a negocios y ofrece atención prioritaria a incidencias.</p></div></details>
       <details><summary><span class="acordeon__icono"><svg class="i" aria-hidden="true"><use href="#i-calendario"/></svg></span><span class="acordeon__q">¿Cómo funciona el pronto pago?</span></summary><div><p>El pronto pago aplica únicamente en Riviera 200. Si realiza su pago del día 1 al 10 de cada mes, su renta mensual es de $899. Fuera de este periodo, la renta es de $949. Riviera Comercial mantiene una renta mensual fija de $1,199.</p></div></details>
       <details><summary><span class="acordeon__icono"><svg class="i" aria-hidden="true"><use href="#i-instalacion"/></svg></span><span class="acordeon__q">¿Cuánto cuesta la instalación y qué incluye?</span></summary><div><p>La instalación tiene un costo de $1,599 e incluye los materiales y la configuración de los equipos necesarios para habilitar el servicio. Los días de servicio correspondientes al periodo inicial se cobran de manera adicional a la instalación.</p></div></details>
@@ -612,7 +618,7 @@
         <a class="btn btn--linea js-tel" href="tel:+522293410730"><svg class="i" aria-hidden="true"><use href="#i-telefono"/></svg>229 341 0730</a>
       </div>
     </div>
-    <img class="pie__fibra" src="marca/elementos/fibra-optica.webp" alt="" width="160" height="60" loading="lazy">
+    <img class="pie__fibra" src="marca/elementos/fibra-optica.webp" alt="" width="160" height="81" loading="lazy">
   </div>
   <div class="pie__oscuro">
     <div class="contenedor pie__grid">
@@ -638,13 +644,14 @@
         <ul class="redes" aria-label="Redes sociales de Conectared">
           <li><a class="redes__btn" data-red="instagram" href="https://www.instagram.com/conectared.mx/" target="_blank" rel="noopener" aria-label="Instagram de Conectared (se abre en otra pestaña)"><svg class="i" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
           <li><a class="redes__btn" data-red="facebook" href="https://www.facebook.com/share/1EDL2b2vhE/" target="_blank" rel="noopener" aria-label="Facebook de Conectared (se abre en otra pestaña)"><svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+          <li><a class="redes__btn" data-red="telegram" href="https://t.me/Conectaredbot" target="_blank" rel="noopener" aria-label="Telegram de Conectared (se abre en otra pestaña)"><img src="marca/iconos/icono-telegram.png" alt="" width="22" height="22"></a></li>
           <li><a class="redes__btn" data-red="tiktok" href="https://www.tiktok.com/@conectared_ver" target="_blank" rel="noopener" aria-label="TikTok de Conectared (se abre en otra pestaña)"><svg class="i" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
         </ul>
       </div>
       <div>
         <h2 class="pie__titulo">Legal</h2>
         <ul class="pie__lista">
-          <li><a href="#" class="js-pendiente" data-pendiente="El aviso de privacidad está pendiente de redactar.">Aviso de privacidad</a></li>
+          <li><a href="#aviso-privacidad" class="js-privacidad" aria-haspopup="dialog">Aviso de privacidad</a></li>
           <li><a href="#" class="js-pendiente" data-pendiente="Los términos y condiciones están pendientes de redactar.">Términos y condiciones</a></li>
           <li><a href="creditos.html">Créditos y licencias</a></li>
         </ul>
@@ -657,15 +664,32 @@
 </footer>
 
 
-<div class="flotante" id="flotante" aria-label="Contacto rápido">
-  <a class="flotante__btn js-wa" data-msg="auto" href="#" aria-label="Escríbanos por WhatsApp"><img src="marca/iconos/icono-whatsapp.png" alt="" width="26" height="26"></a>
-  <a class="flotante__btn js-tg" href="https://t.me/Conectaredbot" target="_blank" rel="noopener" aria-label="Escríbanos por Telegram"><img src="marca/iconos/icono-telegram.png" alt="" width="26" height="26"></a>
+<div class="flotante" id="flotante">
+  <ul class="flotante__menu" id="flotante-menu" hidden>
+    <li><a class="flotante__op js-wa" data-msg="auto" href="#"><img src="marca/iconos/icono-whatsapp.png" alt="" width="22" height="22">WhatsApp</a></li>
+    <li><a class="flotante__op js-tg" href="https://t.me/Conectaredbot" target="_blank" rel="noopener"><img src="marca/iconos/icono-telegram.png" alt="" width="22" height="22">Telegram</a></li>
+    <li><a class="flotante__op js-tel" href="tel:+522293410730"><svg class="i" aria-hidden="true"><use href="#i-telefono"/></svg>Llamar</a></li>
+  </ul>
+  <button class="flotante__btn" id="flotante-btn" type="button" aria-expanded="false" aria-controls="flotante-menu">
+    <svg class="i flotante__ic flotante__ic--abre" aria-hidden="true"><use href="#i-mensaje"/></svg>
+    <svg class="i flotante__ic flotante__ic--cierra" aria-hidden="true"><use href="#i-cerrar"/></svg>
+    <span class="flotante__txt">Contacto</span>
+  </button>
 </div>
+
+
+<dialog class="dialogo" id="aviso-privacidad" aria-labelledby="priv-titulo">
+  <h2 id="priv-titulo">Aviso de privacidad</h2>
+  <p>Este documento estará disponible próximamente.</p>
+  <p class="dialogo__nota">Puede cerrar esta ventana y continuar: los datos que ya escribió en el formulario se conservan.</p>
+  <button type="button" class="btn btn--marca btn--lg" id="priv-cerrar">Cerrar y volver al formulario</button>
+</dialog>
 
 
 <div class="aviso" id="aviso" role="status" hidden></div>
 
 <script src="js/config.js"></script>
+<script src="js/leads.js"></script>
 <script src="data/mapa-datos.js"></script>
 <script src="js/mapa.js"></script>
 <script src="js/app.js"></script>

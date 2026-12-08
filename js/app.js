@@ -108,12 +108,12 @@
   function cerrarMenu() {
     nav.classList.remove('abierto'); menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.setAttribute('aria-label', 'Abrir menú'); $('use', menuBtn).setAttribute('href', '#i-menu');
-    body.style.overflow = '';
+    body.style.overflow = ''; document.documentElement.classList.remove('menu-abierto');
   }
   menuBtn.addEventListener('click', function () {
     var abrir = !nav.classList.contains('abierto');
     if (!abrir) return cerrarMenu();
-    nav.classList.add('abierto'); menuBtn.setAttribute('aria-expanded', 'true');
+    nav.classList.add('abierto'); menuBtn.setAttribute('aria-expanded', 'true'); document.documentElement.classList.add('menu-abierto');
     menuBtn.setAttribute('aria-label', 'Cerrar menú'); $('use', menuBtn).setAttribute('href', '#i-cerrar');
     body.style.overflow = 'hidden';
     var primero = $('a', nav); if (primero) primero.focus();
@@ -133,10 +133,20 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     ['planes', 'cobertura', 'hogar', 'negocios', 'preguntas'].forEach(function (id) { io.observe(document.getElementById(id)); });
 
-    var flot = $('#flotante'), vis = { hero: true, mapa: false, solicitud: false, pie: false };
+    var flot = $('#flotante'), fBtn = $('#flotante-btn'), fMenu = $('#flotante-menu');
+    function cerrarFlotante() { fMenu.hidden = true; fBtn.setAttribute('aria-expanded', 'false'); flot.classList.remove('abierto'); }
+    fBtn.addEventListener('click', function () {
+      var abrir = fMenu.hidden; fMenu.hidden = !abrir; fBtn.setAttribute('aria-expanded', abrir ? 'true' : 'false'); flot.classList.toggle('abierto', abrir);
+    });
+    document.addEventListener('click', function (e) { if (!fMenu.hidden && !e.target.closest('#flotante')) cerrarFlotante(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !fMenu.hidden) { cerrarFlotante(); fBtn.focus(); } });
+    fMenu.addEventListener('click', function (e) { if (e.target.closest('a')) cerrarFlotante(); });
+    var vis = { hero: true, mapa: false, solicitud: false, pie: false };
     var io2 = new IntersectionObserver(function (ents) {
       ents.forEach(function (en) { vis[en.target.getAttribute('data-f')] = en.isIntersecting; });
-      flot.classList.toggle('visible', !vis.hero && !vis.mapa && !vis.solicitud && !vis.pie);
+      var ver = !vis.hero && !vis.mapa && !vis.solicitud && !vis.pie;
+      flot.classList.toggle('visible', ver);
+      if (!ver) cerrarFlotante();
     });
     $('#inicio').setAttribute('data-f', 'hero'); $('#solicitud').setAttribute('data-f', 'solicitud'); $('.pie').setAttribute('data-f', 'pie'); $('.cob').setAttribute('data-f', 'mapa');
     io2.observe($('#inicio')); io2.observe($('#solicitud')); io2.observe($('.pie')); io2.observe($('.cob'));
@@ -345,8 +355,18 @@
   
   var form = $('#formulario'), zonaSel = $('#f-zona'), formEstado = $('#form-estado'), enviar = $('#enviar');
   FRACC.forEach(function (f) { var o = document.createElement('option'); o.value = f.nombre; o.textContent = f.nombre; zonaSel.appendChild(o); });
-  (function () { var o = document.createElement('option'); o.value = 'otra'; o.textContent = 'Otra zona o calle'; zonaSel.appendChild(o); })();
-  zonaSel.addEventListener('change', function () { $('#zona-otra').hidden = zonaSel.value !== 'otra'; $('#f-zona-otra').required = zonaSel.value === 'otra'; });
+  (function () { var o = document.createElement('option'); o.value = 'otra'; o.textContent = 'Otro fraccionamiento o zona'; zonaSel.appendChild(o); })();
+  zonaSel.addEventListener('change', function () {
+    var otra = zonaSel.value === 'otra';
+    $('#zona-otra').hidden = !otra; $('#f-zona-otra').required = otra;
+    if (!otra) { $('#f-zona-otra').value = ''; $('#e-zona-otra').textContent = ''; $('#f-zona-otra').removeAttribute('aria-invalid'); }
+  });
+  function ponerMedio() {
+    var m = $('input[name="medio"]:checked'), tg = m && m.value === 'telegram';
+    $('#campo-telegram').hidden = !tg;
+    if (!tg) { $('#f-telegram').value = ''; $('#e-telegram').textContent = ''; $('#f-telegram').removeAttribute('aria-invalid'); }
+  }
+  $$('input[name="medio"]').forEach(function (r) { r.addEventListener('change', ponerMedio); });
   $$('input[name="segmento"]').forEach(function (r) { r.addEventListener('change', function () { ponerSegmento(r.value, true); }); });
 
   function llevarAFormulario() {
@@ -371,16 +391,17 @@
 
   var reglas = [
     ['#f-nombre', function (v) { return v.trim().length < 3 ? 'Escriba su nombre completo.' : (/\d/.test(v) ? 'El nombre no debe llevar números.' : ''); }],
-    ['#f-tel', function (v) { var d = v.replace(/\D/g, ''); return !d ? 'Escriba su teléfono para poder contactarle.' : (d.length !== 10 ? 'El teléfono debe tener 10 dígitos.' : ''); }],
+    ['#f-tel', function (v) { var d = v.replace(/\D/g, ''); return !d ? 'Escriba su teléfono para poder contactarle.' : (d.length !== 10 ? 'El teléfono debe tener 10 dígitos.' : (/^[01]/.test(d) ? 'Revise el teléfono: no debe iniciar con 0 ni con 1.' : '')); }],
     ['#f-zona', function (v) { return v ? '' : 'Elija su fraccionamiento o zona.'; }],
     ['#f-zona-otra', function (v, n) { return n.required && v.trim().length < 3 ? 'Escriba su zona o calle.' : ''; }],
     ['#f-negocio', function (v, n) { return n.required && v.trim().length < 2 ? 'Escriba el nombre de su negocio.' : ''; }],
     ['#f-giro', function (v, n) { return n.required && !v ? 'Elija el giro de su negocio.' : ''; }],
+    ['#f-telegram', function (v) { v = v.trim().replace(/^@/, ''); return v && !/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(v) ? 'Revise su usuario de Telegram: de 5 a 32 letras, números o guion bajo (puede dejarlo vacío).' : ''; }],
     ['#f-correo', function (v) { return v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? 'Revise su correo; parece incompleto.' : ''; }],
     ['#f-privacidad', function (v, n) { return n.checked ? '' : 'Necesitamos su autorización para contactarle.'; }]
   ];
   function validarCampo(sel) {
-    var n = $(sel), r = reglas.filter(function (x) { return x[0] === sel; })[0], err = $('#' + n.getAttribute('aria-describedby'));
+    var n = $(sel), r = reglas.filter(function (x) { return x[0] === sel; })[0], err = $('.campo__error', n.closest('.campo'));
     var oculto = n.closest('[hidden]');
     var msg = oculto ? '' : r[1](n.value, n);
     err.textContent = msg;
@@ -399,15 +420,17 @@
     if (errores.length) {
       formEstado.className = 'formulario__estado formulario__estado--resumen'; formEstado.hidden = false;
       formEstado.setAttribute('role', 'alert');
-      formEstado.innerHTML = '<h3>' + icono('advertencia') + 'Revise ' + (errores.length === 1 ? '1 dato' : errores.length + ' datos') + ' antes de enviar</h3>';
-      var primero = $(errores[0][0]); if (primero) primero.focus({ preventScroll: true });
+      formEstado.setAttribute('tabindex', '-1');
+      formEstado.innerHTML = '<h3>' + icono('advertencia') + 'Revise ' + (errores.length === 1 ? '1 dato' : errores.length + ' datos') + ' antes de enviar</h3>' +
+        '<ul class="resumen-errores">' + errores.map(function (e) { return '<li><a href="' + e[0] + '" data-campo="' + e[0] + '">' + esc(e[1]) + '</a></li>'; }).join('') + '</ul>';
       form.scrollIntoView({ behavior: reducido ? 'auto' : 'smooth', block: 'start' });
+      formEstado.focus({ preventScroll: true }); // el lector de pantalla anuncia el resumen; cada enlace lleva al campo
     } else { formEstado.hidden = true; formEstado.removeAttribute('role'); }
     return !errores.length;
   }
 
   function estadoEnviando(on) {
-    enviar.classList.toggle('enviando', on); enviar.setAttribute('aria-busy', String(on));
+    enviar.classList.toggle('enviando', on); enviar.setAttribute('aria-busy', String(on)); enviar.setAttribute('aria-disabled', String(on));
     $('.btn__texto', enviar).textContent = on ? 'Enviando…' : 'Enviar solicitud';
   }
 
@@ -438,18 +461,70 @@
     form.scrollIntoView({ behavior: reducido ? 'auto' : 'smooth', block: 'start' });
   }
   formEstado.addEventListener('click', function (e) {
+    var l = e.target.closest('a[data-campo]');
+    if (l) { e.preventDefault(); var c = $(l.getAttribute('data-campo')); if (c) { c.scrollIntoView({ block: 'center', behavior: reducido ? 'auto' : 'smooth' }); c.focus({ preventScroll: true }); } return; }
     var b = e.target.closest('[data-accion="nueva"]'); if (!b) return;
     form.reset(); form.classList.remove('enviado'); formEstado.hidden = true; ponerSegmento(estado.segmento);
-    $('#ubicacion-adjunta').hidden = true; $('#zona-otra').hidden = true;
+    $('#ubicacion-adjunta').hidden = true; $('#zona-otra').hidden = true; ponerMedio(); idEnvio = null; enviando = false;
     $('#f-nombre').focus();
   });
 
+  var enviando = false, idEnvio = null;
+  function datosFormulario() {
+    var v = function (s) { return $(s).value.trim(); };
+    var pt = estado.punto || null;
+    return {
+      id_solicitud: idEnvio, segmento: estado.segmento, plan: estado.segmento === 'negocio' ? 'riviera-comercial' : 'riviera-200',
+      nombre: v('#f-nombre'), telefono: $('#f-tel').value.replace(/\D/g, ''), correo: v('#f-correo'),
+      medio: ($('input[name="medio"]:checked') || {}).value, telegram_usuario: v('#f-telegram').replace(/^@/, '') ? '@' + v('#f-telegram').replace(/^@/, '') : '',
+      zona: zonaSel.value === 'otra' ? 'Otro fraccionamiento o zona' : zonaSel.value, zona_otra: zonaSel.value === 'otra' ? v('#f-zona-otra') : '',
+      punto: pt, negocio: v('#f-negocio'), giro: $('#f-giro').value, utm: estado.utm
+    };
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if ($('#f-web').value) return; // campo trampa: se ignora en silencio
+    if (enviando || form.classList.contains('enviado')) return; // evita envíos duplicados (doble toque, Enter repetido)
     if (!validarTodo()) return;
+    enviando = true; idEnvio = idEnvio || window.Leads.idSolicitud();
     formEstado.hidden = true; estadoEnviando(true);
-    setTimeout(function () { mostrarFinal('exito'); }, reducido ? 300 : 1400);
+    var payload = window.Leads.construirPayload(datosFormulario());
+    window.Leads.enviar(payload, { espera: reducido ? 300 : 1400 }).then(function () { enviando = false; mostrarFinal('exito'); },
+      function () { enviando = false; mostrarFinal('error'); });
+  });
+
+  
+  var dlg = $('#aviso-privacidad'), dlgOrigen = null;
+  if (dlg) {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('.js-privacidad'); if (!a) return;
+      e.preventDefault(); dlgOrigen = a;
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    });
+    function cerrarDlg() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); if (dlgOrigen) dlgOrigen.focus(); }
+    $('#priv-cerrar').addEventListener('click', cerrarDlg);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) cerrarDlg(); }); // clic en el fondo
+  }
+
+  
+  $$('.acordeon details').forEach(function (d) {
+    var s = $('summary', d), c = $('summary ~ div', d), anim = null;
+    s.addEventListener('click', function (e) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !c.animate) return; // sin animación: comportamiento nativo
+      e.preventDefault();
+      if (d.classList.contains('cerrando')) { if (anim) anim.cancel(); anim = null; d.classList.remove('cerrando'); return; } // tocar mientras se cierra = volver a abrir
+      if (anim) anim.cancel();
+      if (d.open) {
+        var h0 = c.offsetHeight; d.classList.add('cerrando');
+        anim = c.animate({ height: [h0 + 'px', '0px'], opacity: [1, 0] }, { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
+        var an1 = anim; an1.finished.then(function () { d.open = false; d.classList.remove('cerrando'); if (anim === an1) anim = null; }, function () {});
+      } else {
+        d.open = true;
+        var h1 = c.offsetHeight;
+        anim = c.animate({ height: ['0px', h1 + 'px'], opacity: [0, 1] }, { duration: 300, easing: 'cubic-bezier(.2,.7,.2,1)' });
+        var an2 = anim; an2.finished.then(function () { if (anim === an2) anim = null; }, function () {});
+      }
+    });
   });
 
   
