@@ -44,6 +44,17 @@
     <div class="encabezado__acciones">
       <a class="btn btn--marca btn--sm encabezado__cta" href="#cobertura"><svg class="i" aria-hidden="true"><use href="#i-mapa"/></svg>Consulte su cobertura</a>
       <a class="icono-btn icono-btn--wa js-wa" data-msg="general" href="#" aria-label="Escríbanos por WhatsApp"><img src="marca/iconos/icono-whatsapp.png" alt="" width="22" height="22"></a>
+      <div class="contacto" id="contacto">
+        <button class="icono-btn contacto__btn" id="contacto-btn" type="button" aria-expanded="false" aria-controls="contacto-menu" aria-label="Contacto: WhatsApp, Telegram o llamada">
+          <svg class="i contacto__ic contacto__ic--abre" aria-hidden="true"><use href="#i-atencion-clientes"/></svg>
+          <svg class="i contacto__ic contacto__ic--cierra" aria-hidden="true"><use href="#i-cerrar"/></svg>
+        </button>
+        <ul class="contacto__menu" id="contacto-menu" hidden>
+          <li><a class="contacto__op js-wa" data-msg="general" href="#"><img src="marca/iconos/icono-whatsapp.png" alt="" width="22" height="22">WhatsApp</a></li>
+          <li><a class="contacto__op js-tg" href="https://t.me/Conectaredbot" target="_blank" rel="noopener"><img src="marca/iconos/icono-telegram.png" alt="" width="22" height="22">Telegram</a></li>
+          <li><a class="contacto__op js-tel" href="tel:+522293410730"><svg class="i" aria-hidden="true"><use href="#i-telefono"/></svg>Llamar</a></li>
+        </ul>
+      </div>
       <button class="icono-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
         <svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>
       </button>
@@ -662,20 +673,6 @@
     </div>
   </div>
 </footer>
-
-
-<div class="flotante" id="flotante">
-  <ul class="flotante__menu" id="flotante-menu" hidden>
-    <li><a class="flotante__op js-wa" data-msg="auto" href="#"><img src="marca/iconos/icono-whatsapp.png" alt="" width="22" height="22">WhatsApp</a></li>
-    <li><a class="flotante__op js-tg" href="https://t.me/Conectaredbot" target="_blank" rel="noopener"><img src="marca/iconos/icono-telegram.png" alt="" width="22" height="22">Telegram</a></li>
-    <li><a class="flotante__op js-tel" href="tel:+522293410730"><svg class="i" aria-hidden="true"><use href="#i-telefono"/></svg>Llamar</a></li>
-  </ul>
-  <button class="flotante__btn" id="flotante-btn" type="button" aria-expanded="false" aria-controls="flotante-menu">
-    <svg class="i flotante__ic flotante__ic--abre" aria-hidden="true"><use href="#i-mensaje"/></svg>
-    <svg class="i flotante__ic flotante__ic--cierra" aria-hidden="true"><use href="#i-cerrar"/></svg>
-    <span class="flotante__txt">Contacto</span>
-  </button>
-</div>
 
 
 <dialog class="dialogo" id="aviso-privacidad" aria-labelledby="priv-titulo">

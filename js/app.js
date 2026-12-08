@@ -108,12 +108,26 @@
   function cerrarMenu() {
     nav.classList.remove('abierto'); menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.setAttribute('aria-label', 'Abrir menú'); $('use', menuBtn).setAttribute('href', '#i-menu');
-    body.style.overflow = ''; document.documentElement.classList.remove('menu-abierto');
+    body.style.overflow = '';
   }
+  
+  var cBtn = $('#contacto-btn'), cMenu = $('#contacto-menu'), cWrap = $('#contacto');
+  function cerrarContacto() { cMenu.hidden = true; cBtn.setAttribute('aria-expanded', 'false'); cWrap.classList.remove('abierto'); }
+  cBtn.addEventListener('click', function () {
+    var abrir = cMenu.hidden;
+    if (abrir && nav.classList.contains('abierto')) cerrarMenu(); // sin conflicto con el menú hamburguesa
+    cMenu.hidden = !abrir; cBtn.setAttribute('aria-expanded', String(abrir)); cWrap.classList.toggle('abierto', abrir);
+    if (abrir) $('a', cMenu).focus();
+  });
+  document.addEventListener('click', function (e) { if (!cMenu.hidden && !e.target.closest('#contacto')) cerrarContacto(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !cMenu.hidden) { cerrarContacto(); cBtn.focus(); } });
+  cMenu.addEventListener('click', function (e) { if (e.target.closest('a')) cerrarContacto(); });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 1024) cerrarContacto(); });
   menuBtn.addEventListener('click', function () {
     var abrir = !nav.classList.contains('abierto');
+    if (abrir) cerrarContacto();
     if (!abrir) return cerrarMenu();
-    nav.classList.add('abierto'); menuBtn.setAttribute('aria-expanded', 'true'); document.documentElement.classList.add('menu-abierto');
+    nav.classList.add('abierto'); menuBtn.setAttribute('aria-expanded', 'true');
     menuBtn.setAttribute('aria-label', 'Cerrar menú'); $('use', menuBtn).setAttribute('href', '#i-cerrar');
     body.style.overflow = 'hidden';
     var primero = $('a', nav); if (primero) primero.focus();
@@ -132,24 +146,6 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     ['planes', 'cobertura', 'hogar', 'negocios', 'preguntas'].forEach(function (id) { io.observe(document.getElementById(id)); });
-
-    var flot = $('#flotante'), fBtn = $('#flotante-btn'), fMenu = $('#flotante-menu');
-    function cerrarFlotante() { fMenu.hidden = true; fBtn.setAttribute('aria-expanded', 'false'); flot.classList.remove('abierto'); }
-    fBtn.addEventListener('click', function () {
-      var abrir = fMenu.hidden; fMenu.hidden = !abrir; fBtn.setAttribute('aria-expanded', abrir ? 'true' : 'false'); flot.classList.toggle('abierto', abrir);
-    });
-    document.addEventListener('click', function (e) { if (!fMenu.hidden && !e.target.closest('#flotante')) cerrarFlotante(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !fMenu.hidden) { cerrarFlotante(); fBtn.focus(); } });
-    fMenu.addEventListener('click', function (e) { if (e.target.closest('a')) cerrarFlotante(); });
-    var vis = { hero: true, mapa: false, solicitud: false, pie: false };
-    var io2 = new IntersectionObserver(function (ents) {
-      ents.forEach(function (en) { vis[en.target.getAttribute('data-f')] = en.isIntersecting; });
-      var ver = !vis.hero && !vis.mapa && !vis.solicitud && !vis.pie;
-      flot.classList.toggle('visible', ver);
-      if (!ver) cerrarFlotante();
-    });
-    $('#inicio').setAttribute('data-f', 'hero'); $('#solicitud').setAttribute('data-f', 'solicitud'); $('.pie').setAttribute('data-f', 'pie'); $('.cob').setAttribute('data-f', 'mapa');
-    io2.observe($('#inicio')); io2.observe($('#solicitud')); io2.observe($('.pie')); io2.observe($('.cob'));
 
     if (!reducido && !body.classList.contains('captura')) {
       var io3 = new IntersectionObserver(function (ents) {
